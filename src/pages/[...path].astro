@@ -1,0 +1,66 @@
+---
+// Every page of the site. TODO-SITE: routes in site-data.mjs, templates in render-page.mjs.
+import {EmDashBodyStart, EmDashBodyEnd, PortableText} from 'emdash/ui';
+import PluginHead from '../components/PluginHead.astro';
+import {createPublicPageContext} from 'emdash/page';
+import {loadSiteData, routesFor} from '../lib/site-data.mjs';
+import {head, body, searchMetadata, PRODUCTION_HOSTS} from '../lib/render-page.mjs';
+
+const url = Astro.url;
+const production = PRODUCTION_HOSTS.includes(url.hostname);
+if (production && url.hostname !== PRODUCTION_HOSTS[0]) {
+	return Astro.redirect(`https://${PRODUCTION_HOSTS[0]}${url.pathname}${url.search}`, 308);
+}
+
+const data = await loadSiteData();
+data.publish = production;
+if (!production) Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+
+const routes = routesFor(data);
+const pathname = url.pathname;
+if (!pathname.endsWith('/') && routes.includes(pathname + '/')) return Astro.redirect(pathname + '/' + url.search, 308);
+if (!routes.includes(pathname)) {
+	return new Response('Page not found', {status: 404, headers: {'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex'}});
+}
+
+const route = pathname;
+const meta = searchMetadata(data, route);
+const page = createPublicPageContext({
+	Astro,
+	kind: 'custom',
+	pageType: 'website',
+	title: meta.title,
+	pageTitle: meta.title,
+	description: meta.description,
+	canonical: meta.canonical,
+	siteName: data.site.name,
+	siteUrl: `https://${PRODUCTION_HOSTS[0]}`,
+});
+
+// For a signed-in editor with Edit on, rich text fields render as EmDash's inline editor.
+const editing = Boolean(data.editView);
+const rich = data.editView?.editing.rich || [];
+const EDIT_META = Symbol.for('__emdash');
+for (const r of rich) {
+	if (Array.isArray(r.value) && !Object.getOwnPropertyDescriptor(r.value, EDIT_META)) {
+		Object.defineProperty(r.value, EDIT_META, {value: {collection: r.collection, id: r.id, field: r.field}, enumerable: false, configurable: true});
+	}
+}
+// Someone signed in to the editor is never counted: the visit counter's script sees this mark and stops.
+const editor = Boolean(Astro.locals.user);
+const parts = body({data, route}).split(/<!--ge-rich:(\d+)-->/);
+---
+<!doctype html>
+<html lang="en" data-vc-off={editor ? "editor" : undefined}>
+	<head>
+		<Fragment set:html={head({data, route})} />
+		<PluginHead page={page} />
+		{editing && <link rel="stylesheet" href="/assets/inline-edit.css" />}
+	</head>
+	<body>
+		<EmDashBodyStart page={page} />
+		{parts.map((part, i) => (i % 2 ? <PortableText value={rich[Number(part)].value} /> : <Fragment set:html={part} />))}
+		{editing && <script is:inline src="/assets/inline-edit.js" defer></script>}
+		<EmDashBodyEnd page={page} />
+	</body>
+</html>

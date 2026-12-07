@@ -1,0 +1,23 @@
+# Opens a weekly pull request when a new EmDash version comes out, so it can be checked on
+# its Cloudflare preview before it is merged. Only the EmDash packages are watched.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/New_York"
+    allow:
+      - dependency-name: "emdash"
+      - dependency-name: "@emdash-cms/*"
+    groups:
+      emdash:
+        patterns:
+          - "emdash"
+          - "@emdash-cms/*"
+    commit-message:
+      prefix: "emdash"
+    labels: []
+    open-pull-requests-limit: 2

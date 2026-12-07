@@ -1,0 +1,21 @@
+---
+// Renders only what plugins add to <head> (the analytics script tag, for example).
+// EmDashHead also writes its own description, canonical, Open Graph and Twitter
+// tags; this site keeps the exact head tags the current site ships, so those
+// base tags are left out here to avoid duplicates.
+import type {PublicPageContext} from 'emdash';
+import {getPageRuntime, renderFragments, resolvePageMetadata, renderPageMetadata} from 'emdash/page';
+
+interface Props { page: PublicPageContext }
+const {page} = Astro.props;
+const runtime = getPageRuntime(Astro.locals as Record<string, unknown>);
+let html = '';
+if (runtime) {
+	const [metadata, fragments] = await Promise.all([
+		runtime.collectPageMetadata(page),
+		runtime.collectPageFragments(page),
+	]);
+	html = renderPageMetadata(resolvePageMetadata(metadata), {includeJsonLd: false}) + renderFragments(fragments, 'head');
+}
+---
+<Fragment set:html={html} />

@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// TODO-SITE: Worker name (also the D1 database name), today's compatibility_date,
+	// and the preview database id (create it with the Cloudflare connector first).
+	"name": "todo-site",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-11-20",
+	"compatibility_flags": ["nodejs_compat"],
+	"workers_dev": true,
+	"preview_urls": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "todo-site"
+		}
+	],
+	// Preview builds use their own database so they never touch live content.
+	"previews": {
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "todo-site-preview",
+				"database_id": "TODO-SITE-preview-database-id"
+			}
+		]
+	},
+	// EmDash scheduled publishing and Visit Counter's daily tasks.
+	"triggers": {
+		"crons": ["* * * * *"]
+	}
+}

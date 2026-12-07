@@ -1,0 +1,18 @@
+/* Click-to-edit cues, loaded only for a signed-in editor with Edit on. */
+[data-ge-edit] { cursor: text; }
+[data-ge-edit]:hover { outline: 1px dashed rgba(36, 78, 62, .55); outline-offset: 3px; }
+[data-ge-edit].ge-loading { opacity: .6; }
+.ge-editing { outline: 2px solid #244e3e; outline-offset: 3px; background: rgba(255, 255, 255, .7); }
+.ge-saving { opacity: .6; }
+.ge-rich { position: relative; }
+.ge-panel {
+  position: absolute; z-index: 2147483000; width: min(420px, calc(100vw - 16px));
+  display: grid; gap: 8px; padding: 12px; border-radius: 10px;
+  background: #fff; color: #1b1b1b; box-shadow: 0 10px 30px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .08);
+  font: 15px/1.45 system-ui, -apple-system, sans-serif; text-align: left; letter-spacing: normal; text-transform: none;
+}
+.ge-panel textarea, .ge-panel input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #c9c9c9; border-radius: 6px; font: inherit; resize: vertical; }
+.ge-panel label { display: grid; gap: 4px; font-size: 13px; color: #555; }
+.ge-panel-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.ge-panel button { padding: 6px 14px; border-radius: 6px; border: 1px solid #c9c9c9; background: #fff; font: inherit; cursor: pointer; }
+.ge-panel button[type="submit"] { background: #244e3e; border-color: #244e3e; color: #fff; }
