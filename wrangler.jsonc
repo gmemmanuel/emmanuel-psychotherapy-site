@@ -1,17 +1,15 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	// TODO-SITE: Worker name (also the D1 database name), today's compatibility_date,
-	// and the preview database id (create it with the Cloudflare connector first).
-	"name": "todo-site",
+	"name": "emmanuel-psychotherapy-site",
 	"main": "./src/worker.ts",
-	"compatibility_date": "2026-11-20",
+	"compatibility_date": "2026-12-07",
 	"compatibility_flags": ["nodejs_compat"],
 	"workers_dev": true,
 	"preview_urls": true,
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "todo-site"
+			"database_name": "emmanuel-psychotherapy-site"
 		}
 	],
 	// Preview builds use their own database so they never touch live content.
@@ -19,8 +17,8 @@
 		"d1_databases": [
 			{
 				"binding": "DB",
-				"database_name": "todo-site-preview",
-				"database_id": "TODO-SITE-preview-database-id"
+				"database_name": "emmanuel-psychotherapy-site-preview",
+				"database_id": "053e4843-2d63-459f-b747-88788ac24422"
 			}
 		]
 	},

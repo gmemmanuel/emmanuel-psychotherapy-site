@@ -11,7 +11,7 @@ function inlineToSpans(text, outer = [], markDefs = []) {
   const children = [];
   const push = (t, marks) => { if (t) children.push({_type: 'span', _key: key(), text: t, marks: [...outer, ...marks]}); };
   const nest = (t, mark) => children.push(...inlineToSpans(t, [...outer, mark], markDefs).children);
-  const pattern = /\[([^\]]+)\]\(([^\s)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`/g;
+  const pattern = /\[([^\]]+)\]\(([^\s)]+)\)|\*\*\*([^*]+)\*\*\*|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`/g;
   let last = 0, m;
   while ((m = pattern.exec(text))) {
     push(text.slice(last, m.index), []);
@@ -19,9 +19,10 @@ function inlineToSpans(text, outer = [], markDefs = []) {
       const k = key();
       markDefs.push({_type: 'link', _key: k, href: m[2]});
       nest(m[1], k);
-    } else if (m[3] !== undefined) nest(m[3], 'strong');
-    else if (m[4] !== undefined) nest(m[4], 'em');
-    else push(m[5], ['code']);
+    } else if (m[3] !== undefined) children.push(...inlineToSpans(m[3], [...outer, 'strong', 'em'], markDefs).children);
+    else if (m[4] !== undefined) nest(m[4], 'strong');
+    else if (m[5] !== undefined) nest(m[5], 'em');
+    else push(m[6], ['code']);
     last = pattern.lastIndex;
   }
   push(text.slice(last), []);
@@ -113,3 +114,62 @@ export function portableTextToMarkdown(value, anchors = []) {
 
 // Plain paragraphs (blank-line separated) for fields rendered as paragraphs.
 export const portableTextToParagraphs = value => portableTextToMarkdown(value, []);
+
+// Portable Text -> HTML, for rich text shown to visitors (blog post bodies).
+const esc = (value = '') => String(value).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const safeHref = href => /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(String(href || '').trim()) ? String(href).trim() : null;
+
+function spansToHtml(b) {
+  const defs = new Map((b.markDefs || []).map(d => [d._key, d]));
+  return (b.children || []).map(child => {
+    if (child._type !== 'span') return '';
+    let html = esc(child.text || '').replace(/\n/g, '<br>');
+    if (!html) return '';
+    const marks = child.marks || [];
+    if (marks.includes('code')) html = `<code>${html}</code>`;
+    if (marks.includes('em')) html = `<em>${html}</em>`;
+    if (marks.includes('strong')) html = `<strong>${html}</strong>`;
+    for (const m of marks) {
+      const def = defs.get(m);
+      const href = def?._type === 'link' && safeHref(def.href);
+      if (href) {
+        const external = /^https?:/i.test(href);
+        html = `<a href="${esc(href)}"${external ? ' rel="noopener"' : ''}>${html}</a>`;
+      }
+    }
+    return html;
+  }).join('');
+}
+
+export function portableTextToHtml(value) {
+  if (typeof value === 'string') return value.split(/\n{2,}/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+  const out = [];
+  let list = null;
+  const close = () => { if (list) { out.push(list === 'number' ? '</ol>' : '</ul>'); list = null; } };
+  for (const b of Array.isArray(value) ? value : []) {
+    if (b?._type !== 'block') continue;
+    const inner = spansToHtml(b);
+    if (b.listItem) {
+      const kind = b.listItem === 'number' ? 'number' : 'bullet';
+      if (list !== kind) { close(); out.push(kind === 'number' ? '<ol>' : '<ul>'); list = kind; }
+      out.push(`<li>${inner}</li>`);
+      continue;
+    }
+    close();
+    if (!inner.trim()) continue;
+    const style = b.style || 'normal';
+    if (/^h[1-6]$/.test(style)) {
+      const level = Math.min(Math.max(Number(style[1]), 2), 4);
+      out.push(`<h${level}>${inner}</h${level}>`);
+    } else if (style === 'blockquote') out.push(`<blockquote><p>${inner}</p></blockquote>`);
+    else out.push(`<p>${inner}</p>`);
+  }
+  close();
+  return out.join('');
+}
+
+// Plain text of Portable Text, for excerpts and feeds.
+export const portableTextToPlain = value => (Array.isArray(value) ? value : [])
+  .filter(b => b?._type === 'block')
+  .map(b => (b.children || []).map(c => c.text || '').join(''))
+  .join('\n\n');

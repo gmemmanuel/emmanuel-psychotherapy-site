@@ -100,7 +100,7 @@ export function createPlugin() {
 			tools: {
 				site_stats: {
 					description:
-						"Visits to example.com for a date range: page views, unique visitors and visits per day, activity by hour (New York time), top pages, where visitors came from, campaign tags, countries, device types, browsers, operating systems, clicked links and buttons, page sections viewed, entry and exit pages, page-to-page steps, whole visit paths, pages per visit and visit length. Visits are linked within one day only. Counts only; no personal data.",
+						"Visits to emmanuelpsychotherapy.com (Emmanuel Psychotherapy, Erin Emmanuel's therapy practice) for a date range: page views, unique visitors and visits per day, activity by hour (New York time), top pages, where visitors came from, campaign tags, countries, device types, browsers, operating systems, clicked links and buttons, page sections viewed, entry and exit pages, page-to-page steps, whole visit paths, pages per visit and visit length. Visits are linked within one day only. Counts only; no personal data.",
 					route: "stats",
 					input: StatsInput,
 				},

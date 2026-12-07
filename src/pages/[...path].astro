@@ -1,9 +1,9 @@
 ---
-// Every page of the site. TODO-SITE: routes in site-data.mjs, templates in render-page.mjs.
+// Every page of the site: routes in site-data.mjs, templates in render-page.mjs.
 import {EmDashBodyStart, EmDashBodyEnd, PortableText} from 'emdash/ui';
 import PluginHead from '../components/PluginHead.astro';
 import {createPublicPageContext} from 'emdash/page';
-import {loadSiteData, routesFor} from '../lib/site-data.mjs';
+import {loadSiteData, loadPostSeo, routesFor, REDIRECTS} from '../lib/site-data.mjs';
 import {head, body, searchMetadata, PRODUCTION_HOSTS} from '../lib/render-page.mjs';
 
 const url = Astro.url;
@@ -12,23 +12,28 @@ if (production && url.hostname !== PRODUCTION_HOSTS[0]) {
 	return Astro.redirect(`https://${PRODUCTION_HOSTS[0]}${url.pathname}${url.search}`, 308);
 }
 
+const oldPath = url.pathname.replace(/\/+$/, '') || '/';
+if (REDIRECTS[oldPath]) return Astro.redirect(REDIRECTS[oldPath], 301);
+
 const data = await loadSiteData();
 data.publish = production;
 if (!production) Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 
 const routes = routesFor(data);
 const pathname = url.pathname;
-if (!pathname.endsWith('/') && routes.includes(pathname + '/')) return Astro.redirect(pathname + '/' + url.search, 308);
+// Addresses have no trailing slash, as on the old site.
+if (pathname !== '/' && pathname.endsWith('/') && routes.includes(pathname.replace(/\/+$/, ''))) return Astro.redirect(pathname.replace(/\/+$/, '') + url.search, 308);
 if (!routes.includes(pathname)) {
 	return new Response('Page not found', {status: 404, headers: {'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex'}});
 }
 
 const route = pathname;
+if (route.startsWith('/post/')) data.seo = await loadPostSeo(route.slice('/post/'.length));
 const meta = searchMetadata(data, route);
 const page = createPublicPageContext({
 	Astro,
 	kind: 'custom',
-	pageType: 'website',
+	pageType: meta.type === 'article' ? 'article' : 'website',
 	title: meta.title,
 	pageTitle: meta.title,
 	description: meta.description,

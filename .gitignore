@@ -11,3 +11,5 @@ public/
 data.db*
 uploads/
 seed/
+.emdash/
+emdash-env.d.ts

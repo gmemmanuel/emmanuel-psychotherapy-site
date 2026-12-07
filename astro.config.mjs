@@ -7,8 +7,7 @@ import emdash from "emdash/astro";
 import { visitCounter } from "./plugins/visit-counter/descriptor.mjs";
 
 export default defineConfig({
-	// TODO-SITE: the final domain.
-	site: "https://example.com",
+	site: "https://www.emmanuelpsychotherapy.com",
 	output: "server",
 	adapter: cloudflare(),
 	trailingSlash: "ignore",

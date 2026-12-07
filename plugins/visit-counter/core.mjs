@@ -26,10 +26,10 @@ export const STORAGE = {
 	counts: { indexes: ["day", "kind", ["kind", "day"]] },
 	seen: { indexes: ["day"] },
 };
-// TODO-SITE: the client's time zone.
+// Erin is in Boston.
 export const TIME_ZONE = "America/New_York";
 
-/** Paths that are never counted: the EmDash admin and its API. TODO-SITE: add private paths. */
+/** Paths that are never counted: the EmDash admin and its API. */
 export const EXCLUDED_PREFIXES = ["/_emdash"];
 
 const BOT_UA =
@@ -37,8 +37,8 @@ const BOT_UA =
 
 /** Hosts whose visits are counted: the live site, plus local development. Any other host
  * (a preview build on workers.dev) gets a dry run: the hit is checked but nothing is stored. */
-// TODO-SITE: the live domain and its www. Set before the first deploy.
-export const COUNTED_HOSTS = ["example.com", "www.example.com", "localhost", "127.0.0.1"];
+// The live domain and its www.
+export const COUNTED_HOSTS = ["emmanuelpsychotherapy.com", "www.emmanuelpsychotherapy.com", "localhost", "127.0.0.1"];
 
 /** Networks of cloud server providers. Real visitors browse from home, office and phone
  * networks; visits from these are scripts and automated browsers. Matched against the

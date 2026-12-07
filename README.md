@@ -1,28 +1,24 @@
-# EmDash starter
+# Emmanuel Psychotherapy
 
-A template for sites on the free EmDash stack: Cloudflare Workers and D1, EmDash for editing on the page, Visit Counter for cookie-free analytics readable in Claude and ChatGPT, nightly content backups to this repo, and Dependabot for EmDash updates. The emdash-site-setup skill walks through using it.
+Erin Emmanuel's therapy practice site, www.emmanuelpsychotherapy.com. Built on the free EmDash stack: Cloudflare Workers and D1, EmDash for editing on the page, Visit Counter for cookie-free analytics readable in Claude and ChatGPT, nightly content backups to this repo, and Dependabot for EmDash updates.
 
-## Fill in for each site
+Setup checklist: https://claude.ai/artifact/RPwE7J8ZwBB3USjjbkzD41
 
-Search for `TODO-SITE` and `todo-site`:
+Content model, URLs and design notes are in `DESIGN.md`.
 
-- `wrangler.jsonc`: Worker and database name, compatibility date, preview database id
-- `package.json`: name and description
-- `astro.config.mjs`: final domain
-- `plugins/visit-counter/core.mjs`: `COUNTED_HOSTS`, `TIME_ZONE`, `EXCLUDED_PREFIXES`
-- `plugins/visit-counter/index.mjs`: the domain in the `site_stats` description (set before Agent access is turned on)
-- `src/lib/render-page.mjs`: `PRODUCTION_HOSTS` and the page templates
-- `src/lib/site-data.mjs`: routes
-- `scripts/make-seed.mjs`: content model and starting content
-- `static/`: styles, images, favicon
-- `DESIGN.md`
+## How to edit the site
+
+1. Go to `/_emdash/admin` and sign in with your passkey.
+2. Open the site, turn on Edit in the bottom toolbar, click any text, change it, and press Enter to save a draft.
+3. Press Publish in the toolbar.
+
+To write a blog post: in the admin, Blog posts, New. Give it a title, a date and the post itself. Summary is the short text on the blog list. The SEO panel sets what search results and link previews show; leave it empty to use the title and summary. Save as a draft, preview, then Publish, or schedule it for later.
+
+Content history is in `content-backup/`; restore steps are in its README.
 
 ## Commands
 
 - `npm test`: Visit Counter tests (no install needed)
 - `npm run dev`: local site with a local database
 - `npm run build`
-
-## Editing
-
-Sign in at `/_emdash/admin`, open the site, turn on Edit in the bottom toolbar, click any text, Enter to save, then Publish. Content history is in `content-backup/`; restore steps are in its README.
+- `node scripts/make-seed.mjs`: rebuilds `seed/seed.json` from `scripts/make-seed.mjs` and `seed-content/posts/` (only used by the setup wizard on an empty database)

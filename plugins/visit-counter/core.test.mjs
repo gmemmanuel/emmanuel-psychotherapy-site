@@ -226,11 +226,11 @@ test("long visits keep their first eight pages", async () => {
 import { isCloudNetwork, isCountedHost, skipReason } from "./core.mjs";
 
 test("counts only the live site and local development", () => {
-	assert.equal(isCountedHost("example.com"), true);
-	assert.equal(isCountedHost("www.example.com"), true);
+	assert.equal(isCountedHost("emmanuelpsychotherapy.com"), true);
+	assert.equal(isCountedHost("www.emmanuelpsychotherapy.com"), true);
 	assert.equal(isCountedHost("localhost"), true);
 	assert.equal(isCountedHost("site.account.workers.dev"), false);
-	assert.equal(isCountedHost("example.com.evil.example"), false);
+	assert.equal(isCountedHost("emmanuelpsychotherapy.com.evil.example"), false);
 });
 
 test("skips editors, bots, automated browsers, other origins and cloud networks", () => {
