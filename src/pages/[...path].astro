@@ -14,6 +14,7 @@ if (production && url.hostname !== PRODUCTION_HOSTS[0]) {
 
 const oldPath = url.pathname.replace(/\/+$/, '') || '/';
 if (REDIRECTS[oldPath]) return Astro.redirect(REDIRECTS[oldPath], 301);
+if (oldPath.startsWith('/service-page/')) return Astro.redirect('/#services', 301);
 
 const data = await loadSiteData();
 data.publish = production;
