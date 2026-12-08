@@ -1,6 +1,7 @@
 // Page HTML from site data. Pure, so it can be checked in Node.
 // Design: Leaf Light (DESIGN.md). Every word comes from the site_text and posts collections.
 import {makeEditable} from './editable-html.mjs';
+import {OPEN, SEP, CLOSE} from './shape.mjs';
 
 // The live domain first, then the bare domain, which redirects to it.
 export const PRODUCTION_HOSTS = ['www.emmanuelpsychotherapy.com', 'emmanuelpsychotherapy.com'];
@@ -11,7 +12,8 @@ const ASSET_VERSION = '1';
 
 export const escape = (value = '') => String(value).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 // Text without the invisible click-to-edit markers.
-export const plain = (value = '') => String(value).replace(/\d+|/g, '');
+const MARKERS = new RegExp(`${OPEN}\\d+${SEP}|${CLOSE}`, 'g');
+export const plain = (value = '') => String(value).replace(MARKERS, '');
 const attr = value => escape(plain(value));
 
 // Footer notice describing what plugins/visit-counter does. Keep it true to the plugin;
