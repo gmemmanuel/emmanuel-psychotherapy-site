@@ -19,8 +19,6 @@ const labels = {
   navBlog: 'Attuned Processing',
   contactButton: 'Contact Erin',
   contactHeading: 'Contact',
-  phoneLabel: 'Tel:',
-  emailLabel: 'Email:',
   safeSpaceHeading: 'Safe Space',
   safeSpaceText: 'Emmanuel Psychotherapy Practices Inclusive Care',
   footerTagline: 'Attuned Processing of Life Transitions',
