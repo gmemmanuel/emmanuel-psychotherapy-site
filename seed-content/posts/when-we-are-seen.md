@@ -2,6 +2,10 @@
 title: When We Are Seen
 slug: when-we-are-seen
 date: 2025-10-15
+image: https://images.unsplash.com/photo-1477414348463-c0eb7f1359b6?w=1600&q=70&auto=format&fit=crop
+imageAlt: Leaves hanging on a string, turning from green to red
+imageCredit: Chris Lawton
+imageCreditUrl: https://unsplash.com/photos/assorted-color-lear-hanging-decor-5IHz5WhosQE
 ---
 This summer has brought a lot of transition for my practice, which makes sense when you're a therapist who primarily works with clients experiencing life transitions. Every change in season means simultaneous hellos and goodbyes. Right about now, nearing the end of summer, I begin to feel the impact of so much movement. Even after years of this being a reality of my work, I still find myself feeling daunted by the ebb and flow. And yet, it also brings a lot of meaning to the time I have with each client. There's often a beginning, middle, and end. It's sacred to witness the arc each story takes.
 

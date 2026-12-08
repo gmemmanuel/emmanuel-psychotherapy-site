@@ -2,6 +2,10 @@
 title: "New Mom, New [old] Problems: Parenting as a Survivor"
 slug: new-mom-new-old-problems-parenting-as-a-survivor
 date: 2025-11-04
+image: https://images.unsplash.com/photo-1552819289-824d37ca69d2?w=1600&q=70&auto=format&fit=crop
+imageAlt: A baby's hand held in an adult's hand
+imageCredit: Hu Chen
+imageCreditUrl: https://unsplash.com/photos/person-holding-babys-hand-in-close-up-photography-tCbTGNwrFNM
 ---
 [https://traumaresearchfoundation.org/parenting-as-a-survivor-of-childhood-trauma/](https://traumaresearchfoundation.org/parenting-as-a-survivor-of-childhood-trauma/)
 

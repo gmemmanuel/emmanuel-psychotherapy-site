@@ -2,6 +2,10 @@
 title: The Picture in Your Head Looked Different...
 slug: the-picture-in-your-head-looked-different
 date: 2025-07-25
+image: https://images.unsplash.com/photo-1433863448220-78aaa064ff47?w=1600&q=70&auto=format&fit=crop
+imageAlt: Raindrops on a window with blurred trees behind
+imageCredit: Joy Stamp
+imageCreditUrl: https://unsplash.com/photos/raindrops-on-window-with-blurred-trees-pGQbWXBC1dA
 ---
 This is not how you pictured it. You had a vision for this new season. You imagined early morning yoga classes, weekly dinners with new friends in a new city, day trips on the weekends to exciting destinations, family surrounding you as you held your freshly birthed baby, that hard-earned job feeling just-right. You would balance it all, inspired and activated, your best self on display each day.
 

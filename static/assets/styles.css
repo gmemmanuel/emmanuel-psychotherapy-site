@@ -171,7 +171,13 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 .post h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); line-height: 1.06; }
 .post-meta { margin: 0; font-size: .95rem; color: var(--body); }
 .post-meta span { color: var(--coral); margin-inline: 6px; }
-.post-image { width: 100%; height: auto; border-radius: 18px; margin-bottom: 36px; }
+.post-figure { margin: 0 0 36px; }
+.post-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; background: var(--line); }
+.post-figure figcaption { margin-top: 10px; font: 400 .8rem/1.4 var(--sans); color: var(--body); opacity: .8; }
+.post-figure figcaption a { color: inherit; }
+.post-link.has-image { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.post-thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; background: var(--line); }
+@media (min-width: 720px) { .post-link.has-image { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: center; } .post-link.has-image h2, .post-link.has-image h3 { margin-top: 10px; } }
 .post-body { font-size: 1.125rem; line-height: 1.75; color: #34414f; }
 .post-body > :first-child { margin-top: 0; }
 .post-body p { margin: 0 0 1.3em; }

@@ -2,6 +2,10 @@
 title: Shame is Straining Your Connection
 slug: shame-is-straining-your-connection
 date: 2025-11-04
+image: https://images.unsplash.com/photo-1678353953337-23936d5c0953?w=1600&q=70&auto=format&fit=crop
+imageAlt: A couple sitting apart at the end of a pier, facing a grey sea
+imageCredit: Tung Hoang
+imageCreditUrl: https://unsplash.com/photos/a-man-and-a-woman-sitting-on-the-edge-of-a-pier-RzW82_BkYKk
 ---
 ## Shame in the Partner Dynamic
 

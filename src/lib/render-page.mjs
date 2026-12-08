@@ -159,7 +159,8 @@ function homeBody(view) {
 </main>`;
 }
 
-const postCard = (p, heading = 'h2') => `<article class="post-card reveal"><a class="post-link" href="${postPath(p)}"><time datetime="${isoDay(p.date)}">${formatDate(p.date)}</time><${heading}>${escape(p.title)}</${heading}><p>${escape(p.excerpt)}</p></a></article>`;
+const sized = (url, w) => /^https:\/\/images\.unsplash\.com\//.test(url) ? url.replace(/([?&])w=\d+/, `$1w=${w}`) : url;
+const postCard = (p, heading = 'h2') => `<article class="post-card reveal"><a class="post-link${p.image ? ' has-image' : ''}" href="${postPath(p)}">${p.image ? `<img class="post-thumb" src="${attr(sized(p.image, 720))}" alt="" loading="lazy" decoding="async">` : ''}<span class="post-text"><time datetime="${isoDay(p.date)}">${formatDate(p.date)}</time><${heading}>${escape(p.title)}</${heading}><p>${escape(p.excerpt)}</p></span></a></article>`;
 
 function blogBody(view) {
   const b = view.pages.blog || {};
@@ -175,7 +176,7 @@ function postBody(view, route) {
   const more = view.posts.filter(p => p !== post).slice(0, 3);
   return `<main id="content">
 <article class="post">${leaf('shadow-a')}<header class="wrap narrow post-head"><a class="back" href="/blog">${escape(L.allPosts)}</a><h1>${escape(post.title)}</h1><p class="post-meta"><time datetime="${isoDay(post.date)}">${formatDate(post.date)}</time> <span aria-hidden="true">&middot;</span> ${escape(site.practitioner)}</p></header>
-<div class="wrap narrow">${post.image ? `<img class="post-image" src="${attr(post.image)}" alt="" loading="lazy">` : ''}${rich(post.body, 'post-body')}</div></article>
+<div class="wrap narrow">${post.image ? `<figure class="post-figure"><img class="post-image" src="${attr(post.image)}" alt="${attr(post.imageAlt)}" fetchpriority="high">${post.credit ? `<figcaption>${escape(L.photoBy || 'Photo by')} ${post.creditUrl ? `<a href="${attr(post.creditUrl)}" rel="noopener">${escape(post.credit)}</a>` : escape(post.credit)} ${escape(L.onUnsplash || 'on Unsplash')}</figcaption>` : ''}</figure>` : ''}${rich(post.body, 'post-body')}</div></article>
 <section class="post-cta"><div class="wrap narrow"><p>${escape(L.postCta)}</p><a class="btn" href="${mailto(site)}">${escape(L.contactButton)}</a></div></section>
 ${more.length ? `<section class="more-posts"><div class="wrap narrow"><h2 class="label">${escape(L.morePosts)}</h2><div class="post-list">${more.map(p => postCard(p, 'h3')).join('')}</div></div></section>` : ''}
 </main>`;

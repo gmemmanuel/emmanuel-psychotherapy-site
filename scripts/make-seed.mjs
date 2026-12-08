@@ -25,6 +25,8 @@ const labels = {
   postCta: "If anything you read here resonates, I'd love to connect!",
   allPosts: 'All posts',
   morePosts: 'More from Attuned Processing',
+  photoBy: 'Photo by',
+  onUnsplash: 'on Unsplash',
   privacyTitle: 'Privacy & analytics',
   privacyText: [
     'This site counts visits with its own small analytics code, which runs on the same Cloudflare account as the site and sends nothing to anyone else. No cookies are set and nothing is stored on your device.',
@@ -155,6 +157,8 @@ for (const file of (await fs.readdir(postDir)).filter(f => f.endsWith('.md')).so
       excerpt: summary(body),
       published: `${meta.date}T12:00:00.000Z`,
       body: pt(body),
+      ...(meta.image ? {image: meta.image} : {}),
+      ...(meta.image ? {details: {imageAlt: meta.imageAlt || '', imageCredit: meta.imageCredit || '', imageCreditUrl: meta.imageCreditUrl || ''}} : {}),
     },
   });
 }

@@ -80,6 +80,9 @@ export function shape({blocks, posts = [], editing = false}) {
       date,
       updated: isoDate(d.updatedAt) || date,
       image: typeof d.image === 'string' ? d.image : '',
+      imageAlt: typeof d.details?.imageAlt === 'string' ? d.details.imageAlt : '',
+      credit: typeof d.details?.imageCredit === 'string' ? d.details.imageCredit : '',
+      creditUrl: typeof d.details?.imageCreditUrl === 'string' && /^https:\/\//.test(d.details.imageCreditUrl) ? d.details.imageCreditUrl : '',
       body: placeholder(d.body, entry, 'body') ?? portableTextToHtml(d.body),
       plain: portableTextToPlain(d.body),
     };
