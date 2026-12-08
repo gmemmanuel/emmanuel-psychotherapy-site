@@ -213,3 +213,18 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   .plain { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) { .portrait { justify-self: center; } }
+
+/* Office photos, with the opening line in a navy tile */
+.hero h1 { margin-bottom: 36px; }
+.office { padding-block: clamp(56px, 8vw, 112px); }
+.office-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, clamp(240px, 27vw, 380px)); grid-template-areas: "a b b" "c c d"; gap: clamp(10px, 1.4vw, 18px); }
+.office-photo { margin: 0; overflow: hidden; border-radius: 18px; background: var(--paper-2); }
+.office-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.op-1 { grid-area: a; } .op-2 { grid-area: b; } .op-3 { grid-area: c; }
+.office-note { grid-area: d; display: grid; place-items: center; background: var(--navy); border-radius: 18px; padding: clamp(22px, 3vw, 40px); }
+.office-line, .office-line p { font: italic 300 clamp(1.45rem, 2.4vw, 2.1rem)/1.25 var(--serif); color: #fff; margin: 0; text-align: center; text-wrap: balance; }
+.office-grid .reveal:nth-child(2) { transition-delay: .06s; } .office-grid .reveal:nth-child(3) { transition-delay: .12s; } .office-grid .reveal:nth-child(4) { transition-delay: .18s; }
+@media (max-width: 640px) {
+  .office-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 230px 170px; grid-template-areas: "d d" "b b" "a c"; }
+  .office-note { padding: 28px 22px; }
+}

@@ -99,6 +99,13 @@ const home = {
       {name: 'Group Therapy', price: '$250/8wks'},
     ],
   },
+  office: {
+    photos: [
+      {src: '/assets/img/office-entry.jpg', width: 1138, height: 832, alt: 'The entryway of Erin’s office, with a leather bench, a lamp and a patterned rug'},
+      {src: '/assets/img/office-room-wide.jpg', width: 1240, height: 832, alt: 'Erin’s therapy room, with a gray sofa, armchairs, a round marble table and a patterned rug'},
+      {src: '/assets/img/office-room.jpg', width: 1112, height: 832, alt: 'Another view of the therapy room, with the sofa, an armchair and a bookshelf by the windows'},
+    ],
+  },
   quote: {
     text: 'This is the first, the wildest and wisest thing I know: that the soul exists and is built entirely out of attentiveness.',
     author: 'Mary Oliver',

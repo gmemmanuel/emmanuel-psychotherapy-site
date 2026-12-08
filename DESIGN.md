@@ -24,7 +24,7 @@ Computed text: the copyright year, post dates and the "More from Attuned Process
 - Newsreader for headings and the blog body, Figtree for everything else, both self-hosted.
 - Her logo at its own proportions (`height: auto`). Her portrait in an arched frame. Soft leaf shadows are the only decoration.
 - Motion: one gentle fade-up as sections enter. Off for `prefers-reduced-motion`.
-- No office photos (she isn't using the office). No draft watermark: this is the real site.
+- Office photos: on Dec 8 Gideon asked for her three office photos back (reversing the Dec 1 "no office photos" rule), with her line "This is a space for you to come as you are." beside them. They sit between Services & Fees and the Mary Oliver quote, as on her Wix site. All three are her own uploads. No draft watermark: this is the real site.
 
 ## SEO
 
@@ -32,7 +32,7 @@ Per page: title, description, canonical on `www`, Open Graph and Twitter tags, a
 
 ## Open points
 
-- Her service copy mentions in-person sessions three times (individual: "in-person and virtual", couples: "in-person sessions only", groups: "in-person and virtual group"). Left as she wrote it; she may want to change it since she isn't using the office.
+- Her service copy mentions in-person sessions three times (individual: "in-person and virtual", couples: "in-person sessions only", groups: "in-person and virtual group"). Erin confirmed Dec 8: keep all three.
 - "Attunement" (January 2025) is live on Wix but missing from the Wix blog list. It is published here.
 - Post dates come from the Wix sitemap and may be off by a few days. She can change them on each post.
 

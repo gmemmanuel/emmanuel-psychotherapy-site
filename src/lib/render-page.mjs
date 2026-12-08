@@ -145,6 +145,19 @@ function headline(text, editing) {
   return rest.length ? `<em>${escape(first)}</em> ${escape(rest.join(' '))}` : escape(first);
 }
 
+// Erin's office photos, with the home page's opening line beside them.
+const OFFICE_PHOTOS = [
+  {src: '/assets/img/office-entry.jpg', width: 1138, height: 832, alt: 'The entryway of Erin\u2019s office, with a leather bench, a lamp and a patterned rug'},
+  {src: '/assets/img/office-room-wide.jpg', width: 1240, height: 832, alt: 'Erin\u2019s therapy room, with a gray sofa, armchairs, a round marble table and a patterned rug'},
+  {src: '/assets/img/office-room.jpg', width: 1112, height: 832, alt: 'Another view of the therapy room, with the sofa, an armchair and a bookshelf by the windows'},
+];
+function officeSection(h) {
+  const given = Array.isArray(h.office?.photos) ? h.office.photos.filter(p => p && typeof p.src === 'string' && /^\/assets\/img\/[\w.-]+$/.test(plain(p.src))) : [];
+  const photos = given.length ? given : OFFICE_PHOTOS;
+  const imgs = photos.slice(0, 3).map((p, i) => `<figure class="office-photo op-${i + 1} reveal"><img src="${attr(plain(p.src))}" alt="${attr(p.alt || '')}"${p.width ? ` width="${Number(p.width)}" height="${Number(p.height)}"` : ''} loading="lazy" decoding="async"></figure>`).join('');
+  return `<section class="office"><div class="wrap office-grid"><div class="office-note reveal">${rich(h.introduction, 'office-line')}</div>${imgs}</div></section>`;
+}
+
 function homeBody(view) {
   const site = view.site, L = site.labels || {}, h = view.pages.home || {};
   const contact = cls => `<a class="btn${cls ? ' ' + cls : ''}" href="${mailto(site)}">${escape(L.contactButton)}</a>`;
@@ -152,11 +165,12 @@ function homeBody(view) {
   const about = h.about || {}, mod = h.modalities || {}, focus = h.focus || {}, spec = h.specializations || {};
   const services = h.services || {}, ins = h.insurance || {}, fees = h.fees || {}, quote = h.quote || {};
   return `<main id="content">
-<section class="hero">${leaf('shadow-a')}<div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow reveal">${eyebrow}</p><h1 class="reveal">${headline(h.headline, Boolean(view.editing))}</h1>${rich(h.introduction, 'lede reveal')}<div class="actions reveal">${contact()}<a class="text-link" href="#services">${escape(h.servicesLink)}</a></div></div><figure class="portrait reveal"><div class="arch"><img src="/assets/img/erin-portrait.jpg" alt="${attr(h.portraitAlt)}" width="1200" height="1500" fetchpriority="high"></div><figcaption>${escape(h.portraitCaption)}</figcaption></figure></div></section>
+<section class="hero">${leaf('shadow-a')}<div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow reveal">${eyebrow}</p><h1 class="reveal">${headline(h.headline, Boolean(view.editing))}</h1><div class="actions reveal">${contact()}<a class="text-link" href="#services">${escape(h.servicesLink)}</a></div></div><figure class="portrait reveal"><div class="arch"><img src="/assets/img/erin-portrait.jpg" alt="${attr(h.portraitAlt)}" width="1200" height="1500" fetchpriority="high"></div><figcaption>${escape(h.portraitCaption)}</figcaption></figure></div></section>
 <section class="intro" id="about"><div class="wrap narrow"><h2 class="label reveal">${escape(about.heading)}</h2><p class="big reveal">${escape(about.lead)}</p><p class="reveal">${escape(about.text)}</p></div></section>
 <section class="about">${leaf('shadow-b')}<div class="wrap about-grid"><article class="reveal"><h3>${escape(mod.heading)}</h3><p>${escape(mod.text)}</p></article><article class="reveal"><h3>${escape(focus.heading)}</h3><p>${escape(focus.text)}</p></article><article class="specs reveal"><h3>${escape(spec.heading)}</h3><ul>${(spec.items || []).map(i => `<li>${escape(i)}</li>`).join('')}</ul><p class="welcome">${escape(spec.welcome)}</p>${contact('btn-small')}</article></div></section>
 <section class="services" id="services"><div class="wrap"><h2 class="section-title reveal">${escape(services.heading)}</h2><div class="service-list">${(services.items || []).map((s, i) => `<article class="service reveal"><p class="num">${String(i + 1).padStart(2, '0')}</p><h3>${escape(s.title)}</h3><p>${escape(s.text)}</p></article>`).join('')}</div>
 <div class="fees"><div class="fee-card reveal"><h3>${ins.url ? `<a href="${attr(ins.url)}">${escape(ins.heading)}</a>` : escape(ins.heading)}</h3><ul class="plain">${(ins.plans || []).map(p => `<li>${escape(p)}</li>`).join('')}</ul><p class="small">${escape(ins.note)} ${ins.noteUrl ? `<a href="${attr(ins.noteUrl)}">${escape(ins.noteLinkText)}</a>` : escape(ins.noteLinkText)}</p></div><div class="fee-card reveal"><h3>${escape(fees.heading)}</h3><dl>${(fees.items || []).map(f => `<div><dt>${escape(f.name)}</dt><dd>${escape(f.price)}</dd></div>`).join('')}</dl></div></div></div></section>
+${officeSection(h)}
 <section class="quote">${leaf('shadow-c')}<figure class="wrap narrow reveal"><blockquote><p>${escape(quote.text)}</p></blockquote><figcaption>${escape(quote.author)}</figcaption></figure></section>
 </main>`;
 }
