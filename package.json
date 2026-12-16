@@ -25,10 +25,10 @@
     "@astrojs/cloudflare": "14.4.9",
     "@astrojs/react": "7.1.9",
     "@cloudflare/kumo": "2.19.0",
-    "@emdash-cms/cloudflare": "1.7.1",
+    "@emdash-cms/cloudflare": "1.8.0",
     "@phosphor-icons/react": "2.1.10",
     "astro": "7.4.13",
-    "emdash": "1.7.1",
+    "emdash": "1.8.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "zod": "4.6.7"
